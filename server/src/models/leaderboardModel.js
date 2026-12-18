@@ -45,8 +45,8 @@ export async function getLeaderboard({ stat = 'runs', format = 'ALL', season = '
              SUM(cs.hundreds) as hundreds,
              SUM(cs.fifties) as fifties,
              MAX(cs.highest_score) as highest_score,
-             ROUND(AVG(cs.average), 2) as average,
-             ROUND(AVG(cs.strike_rate), 2) as strike_rate,
+             ROUND(SUM(cs.runs) * 1.0 / NULLIF(SUM(CASE WHEN cs.average > 0 THEN (cs.runs * 1.0 / cs.average) ELSE 0 END), 0), 2) as average,
+             ROUND(SUM(cs.runs) * 1.0 / NULLIF(SUM(CASE WHEN cs.strike_rate > 0 THEN (cs.runs * 1.0 / cs.strike_rate) ELSE 0 END), 0), 2) as strike_rate,
              ROUND(SUM(cs.bowling_average * cs.wickets) / NULLIF(SUM(cs.wickets), 0), 2) as bowling_average,
              ROUND(SUM(cs.bowling_average * cs.wickets) / NULLIF(SUM(CASE WHEN cs.economy > 0 THEN (cs.bowling_average * cs.wickets / cs.economy) ELSE 0 END), 0), 2) as economy
       FROM players p

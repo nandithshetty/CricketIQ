@@ -7,7 +7,8 @@
   "scripts": {
     "start": "node src/index.js",
     "dev": "node --watch src/index.js",
-    "seed": "node ../data/scripts/seed.js"
+    "seed": "node ../data/scripts/seed.js",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "@google/generative-ai": "^0.14.0",
@@ -18,5 +19,8 @@
     "jsonwebtoken": "^9.0.2",
     "mysql2": "^3.9.7",
     "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "supertest": "^7.3.2"
   }
 }

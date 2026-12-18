@@ -4,7 +4,7 @@ import { generateToken } from '../middleware/authMiddleware.js';
 
 export async function register(req, res) {
   try {
-    const { email, password, role } = req.body;
+    const { email, password } = req.body;
     if (!email || !password) {
       return res.status(400).json({ error: 'Email and password are required' });
     }
@@ -15,7 +15,8 @@ export async function register(req, res) {
     }
 
     const hash = await bcrypt.hash(password, 10);
-    const user = await createUser(email, hash, role || 'viewer');
+    // Always assign the least-privilege 'viewer' role; ignore any client-supplied role.
+    const user = await createUser(email, hash, 'viewer');
     const token = generateToken(user);
 
     res.status(201).json({
